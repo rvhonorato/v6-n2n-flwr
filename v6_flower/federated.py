@@ -3,7 +3,9 @@ import time
 import urllib.request
 from http import HTTPStatus
 
+from vantage6.algorithm.client import AlgorithmClient
 from vantage6.algorithm.decorator.action import federated
+from vantage6.algorithm.decorator.algorithm_client import algorithm_client
 from vantage6.algorithm.tools.util import info
 
 CHECK_INTERVAL = 1
@@ -11,8 +13,11 @@ MAX_FAILED_CHECKS = 3
 
 
 @federated
-def supernode(superlink: str) -> dict:
+@algorithm_client
+def supernode(client: AlgorithmClient, superlink_org: int, port: int) -> dict:
     """Run a Flower SuperNode until the SuperLink is gone."""
+    superlink = client.n2n.forward(superlink_org, port)
+    info(f"SuperLink of organization {superlink_org} is at {superlink}")
     node = subprocess.Popen(
         ["flower-supernode", "--insecure", "--superlink", superlink]
     )

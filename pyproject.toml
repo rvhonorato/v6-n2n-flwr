@@ -8,7 +8,8 @@ version = "1.0.0"
 description = "Flower FedAvg of a linear model on synthetic data, over the n2n relay"
 requires-python = ">=3.13"
 dependencies = [
-  "vantage6-algorithm-tools>=5.0.0a43",
+  # `client.n2n` is not released yet
+  "vantage6-algorithm-tools @ git+https://github.com/rvhonorato/vantage6@feat/n2n#subdirectory=vantage6-algorithm-tools",
   "flwr==1.46.0",
   "numpy",
 ]
@@ -25,3 +26,7 @@ num-server-rounds = 3
 # `train` sets min-nodes to the number of organizations.
 min-nodes = 2
 model-path = "/tmp/final_model.npz"
+
+[tool.hatch.metadata]
+# For the git dependency on vantage6-algorithm-tools
+allow-direct-references = true

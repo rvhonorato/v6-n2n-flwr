@@ -19,12 +19,17 @@ MODEL_PATH = "/tmp/final_model.npz"
 
 @central
 @algorithm_client
-def train(client: AlgorithmClient, superlink_by_org: dict[str, str]) -> dict:
-    """Run a Flower SuperLink here and a SuperNode at each organization.
+def train(client: AlgorithmClient) -> dict:
+    """Run a Flower SuperLink here and a SuperNode at each other organization.
 
-    `superlink_by_org` maps an organization id to the SuperLink address that its
-    SuperNode dials (for a remote site: the forward port of its own gateway).
+    The SuperNodes reach the SuperLink through the n2n gateways of the nodes.
     """
+    peers = [
+        org["id"]
+        for org in client.organization.list()
+        if org["id"] != client.organization_id
+    ]
+    client.n2n.expose(PORT)
     # TODO: harden this subprocess
     superlink = subprocess.Popen(
         [
@@ -42,11 +47,11 @@ def train(client: AlgorithmClient, superlink_by_org: dict[str, str]) -> dict:
         tasks = [
             client.task.create(
                 method="supernode",
-                arguments={"superlink": address},
-                organizations=[int(org_id)],
+                arguments={"superlink_org": client.organization_id, "port": PORT},
+                organizations=[org_id],
                 name="flower-supernode",
             )
-            for org_id, address in superlink_by_org.items()
+            for org_id in peers
         ]
         info(f"Started {len(tasks)} SuperNode subtasks")
         _flwr_run(min_nodes=len(tasks))
