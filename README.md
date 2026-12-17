@@ -9,8 +9,3 @@ A vantage6 algorithm that runs Flower FedAvg (a linear model on synthetic data) 
 
 Start the GitHub Actions workflow `image` by hand (Actions > image > Run workflow). It builds the latest commit of the selected branch and pushes it to `ghcr.io/<owner>/v6-n2n-flwr:<short sha>` (7 characters, for example `1a2b3c4`).
 
-To build it locally:
-
-```bash
-docker build -t v6-n2n-flwr .
-```
