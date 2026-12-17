@@ -12,7 +12,6 @@ from vantage6.algorithm.decorator.action import central
 from vantage6.algorithm.decorator.algorithm_client import algorithm_client
 
 PORT = 8000
-# The Dockerfile copies the Flower app here; `flwr run` needs its pyproject.toml.
 APP_DIR = "/app"
 MODEL_PATH = "/tmp/final_model.npz"
 
