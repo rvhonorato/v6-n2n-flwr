@@ -21,14 +21,14 @@ MODEL_PATH = "/tmp/final_model.npz"
 def train(client: AlgorithmClient) -> dict:
     """Run a Flower SuperLink here and a SuperNode at each other organization.
 
-    The SuperNodes reach the SuperLink through the n2n gateways of the nodes.
+    The node exposes PORT of this run through its n2n gateway (node setting
+    `gateway.ports`), so the SuperNodes reach the SuperLink there.
     """
     peers = [
         org["id"]
         for org in client.organization.list()
         if org["id"] != client.organization_id
     ]
-    client.n2n.expose(PORT)
     # TODO: harden this subprocess
     superlink = subprocess.Popen(
         [
