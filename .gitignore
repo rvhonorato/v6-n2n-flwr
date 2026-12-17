@@ -104,3 +104,8 @@ venv.bak/
 .mypy_cache/
 
 .vscode/
+
+# mdBook output
+docs/book/
+docs/mermaid.min.js
+docs/mermaid-init.js

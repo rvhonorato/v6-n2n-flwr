@@ -1,0 +1,13 @@
+[book]
+title = "⚠️ vantage6 node to node communication proof-of-concept ⚠️"
+authors = ["Rodrigo V. Honorato"]
+description = "What the n2n relay proof of concept changes in vantage6, shown with a Flower FedAvg run"
+
+[preprocessor.mermaid]
+
+[output.html]
+additional-js = ["mermaid.min.js", "mermaid-init.js"]
+default-theme = "ayu"
+git-repository-url = "https://github.com/rvhonorato/v6-n2n-flwr"
+edit-url-template = "https://github.com/rvhonorato/v6-n2n-flwr/edit/main/docs/{path}"
+site-url = "/v6-n2n-flwr/"
